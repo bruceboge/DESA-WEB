@@ -7,7 +7,6 @@ import {
   ChevronRightIcon,
   ChevronLeftIcon,
   CloseIcon,
-  MapPinIcon,
 } from "@/components/Icons";
 import type { GalleryPhoto } from "@/lib/dataStore";
 
@@ -151,54 +150,21 @@ export default function GalleryPage() {
         ) : filteredItems.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredItems.map((item) => (
-              <div
+              <button
+                type="button"
                 key={item.id}
                 onClick={() => setSelectedPhoto(item)}
-                className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-[#e5a93c] transition-all cursor-pointer group flex flex-col justify-between"
+                className="relative block aspect-[210/297] w-full cursor-pointer border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e5a93c]"
               >
-                <div>
-                  <div className="relative h-52 w-full overflow-hidden bg-slate-100">
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-contain"
-                      unoptimized
-                    />
-                    <div className="absolute top-3 left-3">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#071325] bg-[#e5a93c] px-2.5 py-1 rounded-md shadow">
-                        {item.category}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="p-5">
-                    <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#0a5c36]">
-                        {item.department}
-                      </span>
-                      <span className="text-[11px] text-slate-400 font-medium">
-                        {item.date}
-                      </span>
-                    </div>
-                    <h3 className="text-base font-bold text-[#071325] group-hover:text-[#b87a14] transition-colors leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-slate-600 mt-2 line-clamp-3 leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="px-5 pb-5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-                  <span className="flex items-center gap-1">
-                    <MapPinIcon className="w-3 h-3 text-[#e5a93c]" />
-                    <span className="truncate max-w-[150px]">{item.location}</span>
-                  </span>
-                  <span className="text-[#b87a14] font-semibold">Inspect Photo →</span>
-                </div>
-              </div>
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-contain"
+                  unoptimized
+                />
+              </button>
             ))}
           </div>
         ) : (
