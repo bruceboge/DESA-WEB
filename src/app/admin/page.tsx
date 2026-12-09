@@ -687,7 +687,7 @@ export default function AdminPage() {
   // ─────────────────────────────────────────────────────────────────────
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-slate-900 text-slate-100 flex items-center justify-center p-4">
+      <div className="admin-shell min-h-screen bg-slate-900 text-slate-100 flex items-center justify-center p-4">
         <div className="bg-[#071325] border border-slate-700/60 rounded-3xl p-8 max-w-md w-full shadow-2xl space-y-6">
           <div className="text-center space-y-2">
             <div className="w-14 h-14 rounded-2xl bg-[#e5a93c]/15 text-[#e5a93c] flex items-center justify-center mx-auto border border-[#e5a93c]/30 shadow-inner">
@@ -774,7 +774,7 @@ export default function AdminPage() {
             <button
               type="submit"
               disabled={isVerifying}
-              className="w-full bg-[#e5a93c] hover:bg-[#d48b12] text-[#071325] font-bold text-xs py-3 rounded-xl transition-colors shadow cursor-pointer disabled:opacity-50"
+              className="w-full border border-slate-600 bg-[#071325] py-3 text-xs font-bold text-[#e5a93c] shadow transition-colors hover:bg-[#0c1a32] disabled:opacity-50"
             >
               {isVerifying ? "Signing in..." : "Sign In"}
             </button>

@@ -291,7 +291,7 @@ export default function AdminMeetingsManager() {
               setError(null);
               setIsCreateOpen((open) => !open);
             }}
-            className="min-h-11 flex-1 rounded-xl bg-[#e5a93c] px-4 py-2 text-sm font-bold text-[#071325] hover:bg-[#d48b12] sm:flex-none"
+            className="min-h-11 flex-1 border border-slate-700 bg-[#071325] px-4 py-2 text-sm font-bold text-[#e5a93c] transition-colors hover:bg-[#0c1a32] sm:flex-none"
           >
             {isCreateOpen ? "Close form" : "+ Create meeting"}
           </button>

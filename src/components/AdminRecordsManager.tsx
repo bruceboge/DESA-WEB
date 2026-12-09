@@ -531,7 +531,7 @@ export default function AdminRecordsManager({ initialGroup = "members" }: { init
                   setError(null);
                   setStatusMessage(null);
                 }}
-                className="inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#e5a93c] hover:bg-[#d48b12] text-[#071325] text-xs font-bold transition shadow-sm"
+                className="inline-flex min-h-11 items-center gap-1.5 border border-slate-700 bg-[#071325] px-3.5 py-2 text-xs font-bold text-[#e5a93c] shadow-sm transition-colors hover:bg-[#0c1a32]"
               >
                 <span>{memberFormOpen ? "Close Form" : "+ Add Member"}</span>
               </button>
@@ -552,7 +552,7 @@ export default function AdminRecordsManager({ initialGroup = "members" }: { init
         </div>
 
         {/* Record Group Navigation Tabs */}
-        <div className="flex gap-1.5 overflow-x-auto pb-1 pt-0.5">
+        <div className="flex flex-wrap gap-1.5 pb-1 pt-0.5">
           {RECORD_GROUPS.map((item) => {
             const isActive = group === item.value;
             return (
@@ -560,7 +560,7 @@ export default function AdminRecordsManager({ initialGroup = "members" }: { init
                 key={item.value}
                 type="button"
                 onClick={() => selectGroup(item.value)}
-                className={`min-h-11 w-auto shrink-0 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 ${
+                className={`min-h-11 max-w-full px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 ${
                   isActive
                     ? "bg-[#071325] text-[#e5a93c] shadow-sm font-bold"
                     : "bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200/60"
@@ -744,7 +744,7 @@ export default function AdminRecordsManager({ initialGroup = "members" }: { init
             <button
               type="submit"
               disabled={isCreatingMember}
-              className="px-5 py-2 text-xs font-bold text-[#071325] bg-[#e5a93c] hover:bg-[#d48b12] rounded-xl shadow-sm transition disabled:opacity-50"
+              className="border border-slate-700 bg-[#071325] px-5 py-2 text-xs font-bold text-[#e5a93c] shadow-sm transition-colors hover:bg-[#0c1a32] disabled:opacity-50"
             >
               {isCreatingMember ? "Adding..." : "Add to Active Register"}
             </button>
@@ -1230,7 +1230,7 @@ export default function AdminRecordsManager({ initialGroup = "members" }: { init
                     <button
                       type="submit"
                       disabled={isSaving}
-                      className="px-5 py-2 text-xs font-bold text-[#071325] bg-[#e5a93c] hover:bg-[#d48b12] rounded-xl shadow-sm transition disabled:opacity-50"
+                      className="border border-slate-700 bg-[#071325] px-5 py-2 text-xs font-bold text-[#e5a93c] shadow-sm transition-colors hover:bg-[#0c1a32] disabled:opacity-50"
                     >
                       {isSaving ? "Saving…" : "Save Record Changes"}
                     </button>

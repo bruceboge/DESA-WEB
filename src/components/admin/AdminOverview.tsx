@@ -19,12 +19,22 @@ export default function AdminOverviewPanel({ stats, pendingArticleCount, upcomin
   const portalContent = stats.articles + stats.news + stats.gallery;
   const reviewCount = pendingArticleCount + sheetsSync.failed;
   const chartItems = [
-    { label: "Members", value: stats.members, color: "bg-slate-900" },
-    { label: "Contacts", value: stats.contacts, color: "bg-[#f26a35]" },
-    { label: "Events", value: stats.gala + stats.meetings + stats.attendance, color: "bg-slate-900" },
-    { label: "Content", value: portalContent, color: "bg-[#f26a35]" },
+    { label: "Members", value: stats.members, color: "#071325" },
+    { label: "Contacts", value: stats.contacts, color: "#0a5c36" },
+    { label: "Events", value: stats.gala + stats.meetings + stats.attendance, color: "#e5a93c" },
+    { label: "Content", value: portalContent, color: "#f26a35" },
   ];
-  const chartMax = Math.max(...chartItems.map((item) => item.value), 1);
+  const chartTotal = chartItems.reduce((total, item) => total + item.value, 0);
+  let chartOffset = 0;
+  const chartSegments = chartItems.map((item) => {
+    const share = chartTotal ? (item.value / chartTotal) * 100 : 0;
+    const start = chartOffset;
+    chartOffset += share;
+    return { ...item, share, start, end: chartOffset };
+  });
+  const chartGradient = chartTotal
+    ? `conic-gradient(from -90deg, ${chartSegments.filter((item) => item.value > 0).map((item) => `${item.color} ${item.start}% ${item.end}%`).join(", ")})`
+    : "conic-gradient(#e2e8f0 0% 100%)";
 
   return (
     <div className="space-y-5 sm:space-y-6">
@@ -76,15 +86,38 @@ export default function AdminOverviewPanel({ stats, pendingArticleCount, upcomin
         </div>
 
         <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-100 sm:p-6 lg:col-span-4" aria-label="Records by category chart">
-          <div className="flex items-start justify-between gap-3"><div><p className="text-xs font-semibold text-slate-500">Current distribution</p><h3 className="mt-1 text-base font-bold text-slate-900">Records by category</h3></div><span className="rounded-full bg-[#f4f4f3] px-2.5 py-1 text-[10px] font-semibold text-slate-500">{stats.total.toLocaleString()} total</span></div>
-          <div className="mt-5 grid h-36 grid-cols-4 items-end gap-3 border-b border-slate-100 px-1">
-            {chartItems.map((item) => <div key={item.label} className="flex h-full flex-col items-center justify-end gap-2" aria-label={`${item.label}: ${item.value}`}>
-              <span className="text-[10px] font-semibold tabular-nums text-slate-500">{item.value.toLocaleString()}</span>
-              <span className={`w-full max-w-10 rounded-t-lg ${item.color}`} style={{ height: `${Math.max((item.value / chartMax) * 82, 4)}%` }} />
-            </div>)}
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold text-slate-500">Current distribution</p>
+              <h3 className="mt-1 text-base font-bold text-slate-900">Records by category</h3>
+            </div>
+            <span className="rounded-full bg-[#f4f4f3] px-2.5 py-1 text-[10px] font-semibold text-slate-500">{chartTotal.toLocaleString()} total</span>
           </div>
-          <div className="mt-2 grid grid-cols-4 gap-3 text-center text-[10px] text-slate-500">{chartItems.map((item) => <span key={item.label}>{item.label}</span>)}</div>
-          <p className="mt-4 flex items-center gap-2 text-[10px] text-slate-500"><i className="h-2 w-2 rounded-full bg-slate-900" />People & events <i className="ml-2 h-2 w-2 rounded-full bg-[#f26a35]" />Content categories</p>
+          <div className="mt-5 grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-3">
+            <div
+              role="img"
+              aria-label={`Records by category: ${chartSegments.map((item) => `${item.label} ${item.value.toLocaleString()}`).join(", ")}.`}
+              className="relative mx-auto aspect-square w-full max-w-36 rounded-full p-3"
+              style={{ background: chartGradient }}
+            >
+              <div className="grid h-full w-full place-items-center rounded-full bg-white text-center">
+                <div>
+                  <span className="block text-[10px] font-semibold text-slate-500">Total</span>
+                  <strong className="block text-xl font-bold tabular-nums text-slate-900">{chartTotal.toLocaleString()}</strong>
+                </div>
+              </div>
+            </div>
+            <ul aria-label="Category breakdown" className="space-y-2.5">
+              {chartSegments.map((item) => (
+                <li key={item.label} className="flex min-w-0 items-center gap-2 text-xs">
+                  <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: item.color }} />
+                  <span className="min-w-0 flex-1 truncate text-slate-600">{item.label}</span>
+                  <strong className="shrink-0 tabular-nums text-slate-900">{item.value.toLocaleString()}</strong>
+                  <span className="w-9 shrink-0 text-right text-[10px] tabular-nums text-slate-500">{item.share.toFixed(1)}%</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       </section>
 
