@@ -10,7 +10,7 @@ export default function Footer() {
     <footer className="relative z-10 border-t-2 border-[#e5a93c] bg-[#050d1a] text-slate-300 shadow-[0_-4px_0_0_#e5a93c]">
       <div className="mx-auto max-w-7xl px-5 pb-[calc(5rem_+_env(safe-area-inset-bottom))] pt-8 sm:px-6 md:pb-10 md:pt-12 lg:px-8">
         <div className="grid grid-cols-2 gap-x-5 gap-y-8 border-b border-slate-800 pb-8 sm:gap-x-8 sm:pb-10 lg:grid-cols-12">
-          <div className="col-span-2 sm:col-span-2 lg:col-span-5">
+          <div className="col-span-2 sm:col-span-2 lg:col-span-4">
             <div className="flex items-center gap-3.5">
               <div className="relative h-12 w-12 shrink-0 sm:h-16 sm:w-16">
                 <Image
@@ -97,27 +97,44 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="col-span-1 lg:col-span-3">
-            <h4 className="border-b border-slate-800 pb-2 text-xs font-bold uppercase tracking-wider text-white">
-              Navigation
-            </h4>
-            <ul className="mt-3 space-y-1 text-sm">
-              <li>
-                <Link href="/" className="block py-1.5 transition-colors hover:text-[#e5a93c]">Home</Link>
-              </li>
-              <li>
-                <Link href="/gala" className="block py-1.5 font-semibold text-amber-400 transition-colors hover:text-[#e5a93c]">Gala 2026</Link>
-              </li>
-              <li>
-                <Link href="/membership" className="block py-1.5 font-medium text-[#e5a93c] transition-colors hover:text-white">Membership</Link>
-              </li>
-              <li>
-                <Link href="/roll-call" className="block py-1.5 transition-colors hover:text-[#e5a93c]">Roll Call</Link>
-              </li>
-              <li>
-                <Link href="/contact" className="block py-1.5 transition-colors hover:text-[#e5a93c]">Contact Us</Link>
-              </li>
-            </ul>
+          <div className="col-span-2 sm:col-span-2 lg:col-span-4">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3">
+              <nav aria-label="Explore DESA">
+                <h4 className="border-b border-slate-800 pb-2 text-xs font-bold uppercase tracking-wider text-white">
+                  Explore
+                </h4>
+                <ul className="mt-2 space-y-0.5 text-xs">
+                  <li><Link href="/" className="block py-1 transition-colors hover:text-[#e5a93c]">Home</Link></li>
+                  <li><Link href="/about" className="block py-1 transition-colors hover:text-[#e5a93c]">About DESA</Link></li>
+                  <li><Link href="/departments" className="block py-1 transition-colors hover:text-[#e5a93c]">Departments</Link></li>
+                  <li><Link href="/leadership" className="block py-1 transition-colors hover:text-[#e5a93c]">Leadership</Link></li>
+                  <li><Link href="/roll-call" className="block py-1 transition-colors hover:text-[#e5a93c]">Roll Call</Link></li>
+                </ul>
+              </nav>
+
+              <nav aria-label="Events and news">
+                <h4 className="border-b border-slate-800 pb-2 text-xs font-bold uppercase tracking-wider text-white">
+                  Events
+                </h4>
+                <ul className="mt-2 space-y-0.5 text-xs">
+                  <li><Link href="/gala" className="block py-1 transition-colors hover:text-[#e5a93c]">Gala 2026</Link></li>
+                  <li><Link href="/news-events" className="block py-1 transition-colors hover:text-[#e5a93c]">News &amp; Events</Link></li>
+                  <li><Link href="/gallery" className="block py-1 transition-colors hover:text-[#e5a93c]">Gallery</Link></li>
+                </ul>
+              </nav>
+
+              <nav aria-label="Membership and contributions">
+                <h4 className="border-b border-slate-800 pb-2 text-xs font-bold uppercase tracking-wider text-white">
+                  Get Involved
+                </h4>
+                <ul className="mt-2 space-y-0.5 text-xs">
+                  <li><Link href="/membership" className="block py-1 transition-colors hover:text-[#e5a93c]">Membership</Link></li>
+                  <li><Link href="/innovations" className="block py-1 transition-colors hover:text-[#e5a93c]">Innovations Blog</Link></li>
+                  <li><Link href="/innovations/submit" className="block py-1 transition-colors hover:text-[#e5a93c]">Submit an Article</Link></li>
+                  <li><Link href="/contact" className="block py-1 transition-colors hover:text-[#e5a93c]">Contact Us</Link></li>
+                </ul>
+              </nav>
+            </div>
           </div>
         </div>
 
