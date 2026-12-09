@@ -1,31 +1,31 @@
 import { Metadata } from "next";
 
 const siteUrl = "https://esa-dekut.vercel.app";
-const galaOgImage = `${siteUrl}/images/events/masquerade-dinner.jpg`;
+const galaOgImage = `${siteUrl}/images/events/masquerade-dinner-2026.png`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Gala Seat Reservation | DESA - DeKUT Engineering Students Association",
+  title: "Masquerade Dinner Sold Out | DESA",
   description:
-    "Official Seat Reservation for the DESA Annual Engineering Gala 2026: Masquerade Dinner. Theme: 'Structures That Stand, Standards That Endure'. Golden Gates Hotel, Nyeri • 4 Dec 2026 • Lipa polepole allowed.",
+    "The DESA Masquerade Dinner is sold out. Join us 4 December 2026, 6:00 PM till late at Mpeta House, Nyeri. Structures That Stand, Standards That Endure.",
   alternates: {
     canonical: "/gala",
   },
   keywords: [
     "DESA Gala",
-    "Gala Seat Reservation",
+    "DESA Masquerade Dinner Sold Out",
     "DeKUT Engineering Gala",
     "Engineering Gala Registration",
     "Dedan Kimathi University of Technology",
     "Slits and Suits Gala",
     "Masquerade Dinner 2026",
-    "Golden Gates Hotel Nyeri",
+    "Mpeta House Nyeri",
     "Engineering Awards Dinner",
   ],
   openGraph: {
-    title: "DESA Annual Engineering Gala 2026 | Seat Reservation",
+    title: "DESA Masquerade Dinner 2026 | Sold Out",
     description:
-      "Engineering Masquerade Dinner • Golden Gates Hotel, Nyeri • 4 Dec 2026. Reserve your table seat now — Lipa polepole allowed.",
+      "The DESA Masquerade Dinner is sold out. 4 December 2026 at Mpeta House, Nyeri.",
     url: `${siteUrl}/gala`,
     siteName: "DESA - Dedan Kimathi University Engineering Students Association",
     type: "website",
@@ -33,18 +33,18 @@ export const metadata: Metadata = {
     images: [
       {
         url: galaOgImage,
-        width: 682,
-        height: 1024,
+        width: 768,
+        height: 960,
         alt: "DESA Annual Engineering Gala 2026 - Masquerade Dinner",
-        type: "image/jpeg",
+        type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "DESA Annual Engineering Gala 2026 | Seat Reservation",
+    title: "DESA Masquerade Dinner 2026 | Sold Out",
     description:
-      "Engineering Masquerade Dinner • 4 Dec 2026 at Golden Gates Hotel, Nyeri. Lipa polepole allowed.",
+      "The DESA Masquerade Dinner is sold out. 4 December 2026 at Mpeta House, Nyeri.",
     images: [galaOgImage],
     creator: "@desa_dekut",
   },

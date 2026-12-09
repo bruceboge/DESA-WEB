@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   UsersIcon,
   ShieldCheckIcon,
@@ -228,32 +229,62 @@ export default function RollCallPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
-      <section className="bg-[#071325] text-white py-14 sm:py-16 border-b border-[#e5a93c]/20 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="flex items-center gap-2 text-xs text-slate-400 mb-6">
-            <Link href="/" className="hover:text-[#e5a93c] transition-colors">Home</Link>
-            <ChevronRightIcon className="w-3.5 h-3.5 text-slate-600" />
-            <span className="text-[#e5a93c] font-semibold">Roll Call</span>
+      <section className="relative isolate overflow-hidden border-b border-[#e5a93c]/30 bg-gradient-to-br from-[#071325] via-[#0a3528] to-[#071325] py-8 text-white sm:py-10">
+        <style>{`
+          @keyframes rollCallSnow { 0% { transform:translate3d(0,-24px,0) rotate(0); opacity:0; } 12% { opacity:.9; } 100% { transform:translate3d(28px,440px,0) rotate(240deg); opacity:0; } }
+          @keyframes rollCallSleigh { 0% { transform:translateX(-25vw) translateY(0) rotate(-3deg); } 50% { transform:translateX(45vw) translateY(-12px) rotate(2deg); } 100% { transform:translateX(115vw) translateY(0) rotate(-2deg); } }
+          @keyframes rollCallTwinkle { 0%,100% { opacity:.45; transform:scale(.85); } 50% { opacity:1; transform:scale(1.15); } }
+          .rollcall-christmas-snow { position:absolute; top:-24px; color:#fff; pointer-events:none; animation:rollCallSnow 11s linear infinite; }
+          .rollcall-christmas-sleigh-image { position:absolute; z-index:2; top:10px; left:-300px; display:block; width:clamp(150px,22vw,260px); height:auto; object-fit:contain; pointer-events:none; filter:drop-shadow(0 5px 10px rgba(0,0,0,.35)); animation:rollCallSleigh 22s linear infinite; }
+          .rollcall-christmas-twinkle { animation:rollCallTwinkle 2.4s ease-in-out infinite; }
+          @media (max-width:640px) { .rollcall-christmas-sleigh-image { width:170px; top:8px; } }\n          @media (prefers-reduced-motion:reduce) { .rollcall-christmas-snow,.rollcall-christmas-sleigh-image,.rollcall-christmas-twinkle { animation:none !important; left:auto; right:8px; width:140px; } }
+        `}</style>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute inset-x-0 top-0 flex justify-around border-b border-white/10 bg-white/[0.04] py-1 text-lg sm:text-xl">
+            <span>🎄</span><span>🔔</span><span>⭐</span><span>🎀</span><span>🎄</span><span>✨</span><span>🔔</span>
           </div>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#e5a93c] bg-[#e5a93c]/10 px-3.5 py-1.5 rounded-full border border-[#e5a93c]/30 inline-block mb-3">
-                Official Assembly &amp; Meeting Attendance
-              </span>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">Roll Call Portal</h1>
-              <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl text-justify">
-                Record your in-person attendance for any technical workshop, general meeting, or engineering session.
-              </p>
-            </div>
-            <div className="lg:col-span-4 bg-[#0c1a32] rounded-2xl p-5 border border-slate-800 shadow-xl space-y-3">
-              <div className="flex items-center gap-2 pb-2.5 border-b border-slate-800">
-                <ShieldCheckIcon className="w-5 h-5 text-[#e5a93c]" />
-                <span className="text-xs uppercase font-bold tracking-wider text-[#e5a93c]">Privacy &amp; Data Protection</span>
-              </div>
-              <p className="text-xs text-slate-300 leading-relaxed text-justify">
-                <strong>We value your privacy.</strong> Attendance entries are private and used only for DESA meeting records.
-              </p>
-            </div>
+          {[
+            { left: "6%", delay: "0s", size: "13px" },
+            { left: "19%", delay: "2s", size: "17px" },
+            { left: "34%", delay: "4s", size: "12px" },
+            { left: "49%", delay: "1s", size: "16px" },
+            { left: "64%", delay: "3s", size: "14px" },
+            { left: "79%", delay: "5s", size: "18px" },
+            { left: "93%", delay: "2.5s", size: "13px" },
+          ].map((flake, index) => (
+            <span key={index} className="rollcall-christmas-snow" style={{ left: flake.left, animationDelay: flake.delay, fontSize: flake.size }}>❄</span>
+          ))}
+          <Image
+            src="/images/desa-santa-sleigh.png"
+            alt=""
+            aria-hidden="true"
+            width={560}
+            height={320}
+            sizes="(max-width: 640px) 170px, 260px"
+            className="rollcall-christmas-sleigh-image"
+          />
+          <span className="rollcall-christmas-twinkle absolute right-[12%] top-1/3 text-2xl text-[#f6c867]">✨</span>
+          <span className="rollcall-christmas-twinkle absolute left-[45%] top-[18%] text-lg text-[#f6c867]">⭐</span>
+          <span className="absolute bottom-2 left-5 text-3xl sm:left-12 sm:text-4xl">🎁</span>
+          <span className="absolute bottom-2 right-5 text-3xl sm:right-12 sm:text-4xl">☃️</span>
+          <span className="absolute bottom-2 right-[20%] text-3xl sm:text-4xl">🎄</span>
+          <span className="absolute bottom-2 left-[20%] text-2xl sm:text-3xl">⛄</span>
+        </div>
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-4 flex items-center gap-2 text-xs text-slate-300">
+            <Link href="/" className="transition-colors hover:text-[#f6c867]">Home</Link>
+            <ChevronRightIcon className="h-3.5 w-3.5 text-slate-400" />
+            <span className="font-semibold text-[#f6c867]">Roll Call</span>
+          </div>
+          <div className="max-w-3xl">
+            <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#f6c867]/50 bg-[#0a5c36]/80 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#f6c867] shadow-sm sm:text-xs">
+              🎅 Official Assembly &amp; Meeting Attendance 🎄
+            </span>
+            <p className="mb-2 text-xs font-black uppercase tracking-[0.12em] text-[#f6c867] sm:text-sm">Merry Christmas &amp; a Happy New Year, DESA family! 🎄✨</p>
+            <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">Roll Call Portal</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
+              Record your in-person attendance for any technical workshop, general meeting, or engineering session.
+            </p>
           </div>
         </div>
       </section>

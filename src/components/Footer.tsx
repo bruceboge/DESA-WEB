@@ -3,232 +3,174 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { MapPinIcon, MailIcon, ExternalLinkIcon, TikTokIcon, LinkedInIcon, InstagramIcon } from "./Icons";
+import { MapPinIcon, MailIcon, TikTokIcon, LinkedInIcon, InstagramIcon } from "./Icons";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#050d1a] text-slate-300 border-t-2 border-[#e5a93c] relative z-10 shadow-[0_-4px_0_0_#e5a93c]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-24 md:pb-12">
-
-        {/* Main Content Grid: 2 columns on mobile, 12 columns on desktop */}
-        <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-5 sm:gap-x-8 gap-y-8 pb-10 border-b border-slate-800">
-
-          {/* Col 1: Brand & Identity (Full width on mobile, 4 cols on desktop) */}
-          <div className="col-span-2 lg:col-span-4 space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="relative w-12 h-12 sm:w-16 sm:h-16 shrink-0">
+    <footer className="relative z-10 border-t-2 border-[#e5a93c] bg-[#050d1a] text-slate-300 shadow-[0_-4px_0_0_#e5a93c]">
+      <div className="mx-auto max-w-7xl px-5 pb-[calc(5rem_+_env(safe-area-inset-bottom))] pt-8 sm:px-6 md:pb-10 md:pt-12 lg:px-8">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-8 border-b border-slate-800 pb-8 sm:gap-x-8 sm:pb-10 lg:grid-cols-12">
+          <div className="col-span-2 sm:col-span-2 lg:col-span-4">
+            <div className="flex items-center gap-3.5">
+              <div className="relative h-12 w-12 shrink-0 sm:h-16 sm:w-16">
                 <Image
                   src="/images/desa-official-logo.png"
                   alt="DESA - DeKUT Engineering Students Association Official Logo"
                   fill
-                  sizes="(max-width: 640px) 48px, 64px"
+                  sizes="(max-width: 640px) 40px, 64px"
                   unoptimized
                   className="object-contain"
                 />
               </div>
               <div>
-                <span className="text-base sm:text-lg font-bold text-white tracking-tight flex items-center gap-1.5">
+                <span className="block text-lg font-bold tracking-tight text-white sm:text-xl">
                   DESA
                 </span>
-                <span className="text-[11px] text-slate-400 block leading-tight">
-                  Dedan Kimathi University Engineering Students Association
+                <span className="block text-xs leading-snug text-slate-400 sm:text-sm">
+                  DeKUT Engineering Students Association
                 </span>
-                <span className="text-[10px] text-[#e5a93c] font-semibold mt-0.5 block">
+                <span className="mt-1 block text-[10px] font-semibold uppercase tracking-wider text-[#e5a93c]">
                   School of Engineering Official Chapter
                 </span>
               </div>
             </div>
 
-            <p className="text-xs text-slate-400 leading-relaxed max-w-md">
+            <p className="mt-4 hidden max-w-md text-sm leading-relaxed text-slate-400 sm:block">
               The premier professional association unifying student engineers across Mechatronics, Mechanical, Electrical, Civil, and Chemical engineering at DeKUT.
             </p>
 
-            <div className="pt-1 flex items-center gap-2.5">
-              <span className="text-[10px] uppercase font-bold text-slate-400">Socials:</span>
+            <div className="mt-5 flex items-center gap-3">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Socials</span>
               <a
                 href="https://www.tiktok.com/@desa_dekut"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="DESA TikTok"
-                className="w-6 h-6 rounded-md bg-slate-800 hover:bg-black text-slate-300 hover:text-white flex items-center justify-center transition-all border border-slate-700/80"
+                className="flex h-8 w-8 items-center justify-center border border-slate-700/80 bg-slate-800 text-slate-300 transition-colors hover:bg-black hover:text-white"
                 title="TikTok: @desa_dekut"
               >
-                <TikTokIcon className="w-3 h-3" />
+                <TikTokIcon className="h-4 w-4" />
               </a>
               <a
                 href="https://ke.linkedin.com/in/dekut-engineering-students-association-118aa22b5"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="DESA on LinkedIn"
-                className="w-6 h-6 rounded-md bg-slate-800 hover:bg-[#0a66c2] text-slate-300 hover:text-white flex items-center justify-center transition-all border border-slate-700/80"
+                className="flex h-8 w-8 items-center justify-center border border-slate-700/80 bg-slate-800 text-slate-300 transition-colors hover:bg-[#0a66c2] hover:text-white"
                 title="LinkedIn: DESA"
               >
-                <LinkedInIcon className="w-3 h-3" />
+                <LinkedInIcon className="h-4 w-4" />
               </a>
               <a
                 href="https://www.instagram.com/dekut_engineeringstudents"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="DESA Instagram"
-                className="w-6 h-6 rounded-md bg-slate-800 hover:bg-[#e4405f] text-slate-300 hover:text-white flex items-center justify-center transition-all border border-slate-700/80"
+                className="flex h-8 w-8 items-center justify-center border border-slate-700/80 bg-slate-800 text-slate-300 transition-colors hover:bg-[#e4405f] hover:text-white"
                 title="Instagram: dekut_engineeringstudents"
               >
-                <InstagramIcon className="w-3 h-3" />
+                <InstagramIcon className="h-4 w-4" />
               </a>
             </div>
           </div>
 
-          {/* Col 2: Navigation Links (1 col on mobile, 2 cols on desktop) */}
-          <div className="col-span-1 lg:col-span-2 space-y-2.5">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white border-b border-slate-800/80 pb-1">
-              Navigation
+          <div className="col-span-2 sm:col-span-1 lg:col-span-4">
+            <h4 className="border-b border-slate-800 pb-2 text-xs font-bold uppercase tracking-wider text-white">
+              Contact
             </h4>
-            <ul className="space-y-1.5 text-xs">
-              <li>
-                <Link href="/" className="hover:text-[#e5a93c] transition-colors block py-0.5">Home</Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-[#e5a93c] transition-colors block py-0.5">About DESA</Link>
-              </li>
-              <li>
-                <Link href="/gala" className="hover:text-[#e5a93c] transition-colors text-amber-400 font-semibold block py-0.5">Gala 2026</Link>
-              </li>
-              <li>
-                <Link href="/innovations" className="hover:text-[#e5a93c] transition-colors block py-0.5">Innovations Blog</Link>
-              </li>
-              <li>
-                <Link href="/news-events" className="hover:text-[#e5a93c] transition-colors block py-0.5">News & Events</Link>
-              </li>
-              <li>
-                <Link href="/gallery" className="hover:text-[#e5a93c] transition-colors block py-0.5">Campus Gallery</Link>
-              </li>
-              <li>
-                <Link href="/membership" className="hover:text-[#e5a93c] transition-colors font-medium text-[#e5a93c] block py-0.5">Membership</Link>
-              </li>
-              <li>
-                <Link href="/roll-call" className="hover:text-[#e5a93c] transition-colors block py-0.5">Roll Call Check-In</Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-[#e5a93c] transition-colors block py-0.5">Contact Us</Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 3: University Outbound Links (1 col on mobile, 3 cols on desktop) */}
-          <div className="col-span-1 lg:col-span-3 space-y-2.5">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white border-b border-slate-800/80 pb-1">
-              DeKUT Ecosystem
-            </h4>
-            <ul className="space-y-1.5 text-xs">
-              <li>
+            <div className="mt-3 space-y-3 text-sm text-slate-400">
+              <div className="flex items-start gap-2.5">
+                <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#e5a93c]" />
+                <span className="text-xs leading-relaxed">
+                  School of Engineering, DeKUT, Private Bag - 10143, Nyeri, Kenya
+                </span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <MailIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#e5a93c]" />
                 <a
-                  href="https://www.dkut.ac.ke"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#e5a93c] flex items-center gap-1 transition-colors py-0.5"
+                  href="mailto:engineeringstudentsassociation@dkut.ac.ke"
+                  className="whitespace-nowrap text-[12px] leading-relaxed transition-colors hover:text-[#e5a93c] sm:text-xs"
                 >
-                  <span className="truncate">DeKUT Main</span>
-                  <ExternalLinkIcon className="w-2.5 h-2.5 text-[#e5a93c] shrink-0" />
+                  engineeringstudentsassociation@dkut.ac.ke
                 </a>
-              </li>
-              <li>
-                <a
-                  href="https://portal.dkut.ac.ke"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#e5a93c] flex items-center gap-1 transition-colors py-0.5"
-                >
-                  <span className="truncate">Student Portal</span>
-                  <ExternalLinkIcon className="w-2.5 h-2.5 text-[#e5a93c] shrink-0" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://dehub.dkut.ac.ke"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#e5a93c] flex items-center gap-1 transition-colors py-0.5"
-                >
-                  <span className="truncate">DeHUB Innovation</span>
-                  <ExternalLinkIcon className="w-2.5 h-2.5 text-[#e5a93c] shrink-0" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://ebk.go.ke"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#e5a93c] flex items-center gap-1 transition-colors py-0.5"
-                >
-                  <span className="truncate">Engineers Board</span>
-                  <ExternalLinkIcon className="w-2.5 h-2.5 text-[#e5a93c] shrink-0" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://iekenya.org"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#e5a93c] flex items-center gap-1 transition-colors py-0.5"
-                >
-                  <span className="truncate">IEK Kenya</span>
-                  <ExternalLinkIcon className="w-2.5 h-2.5 text-[#e5a93c] shrink-0" />
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 4: Contact & Newsletter (2 cols on mobile, 3 cols on desktop) */}
-          <div className="col-span-2 lg:col-span-3 pt-4 lg:pt-0 border-t lg:border-t-0 border-slate-800/80">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-              {/* Contact Secretariat */}
-              <div className="space-y-2">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-white">
-                  Contact Secretariat
-                </h4>
-                <div className="space-y-1.5 text-xs text-slate-400">
-                  <div className="flex items-start gap-2">
-                    <MapPinIcon className="w-3.5 h-3.5 text-[#e5a93c] shrink-0 mt-0.5" />
-                    <span className="text-[11px] leading-tight">
-                      School of Engineering, DeKUT, Private Bag - 10143, Nyeri, Kenya
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <MailIcon className="w-3.5 h-3.5 text-[#e5a93c] shrink-0" />
-                    <a
-                      href="mailto:engineeringstudentsassociation@dkut.ac.ke"
-                      className="text-[11px] hover:text-[#e5a93c] transition-colors truncate"
-                    >
-                      engineeringstudentsassociation@dkut.ac.ke
-                    </a>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
 
+          <div className="col-span-2 sm:col-span-2 lg:col-span-4">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3">
+              <nav aria-label="Explore DESA">
+                <h4 className="border-b border-slate-800 pb-2 text-xs font-bold uppercase tracking-wider text-white">
+                  Explore
+                </h4>
+                <ul className="mt-2 space-y-0.5 text-xs">
+                  <li><Link href="/" className="block py-1 transition-colors hover:text-[#e5a93c]">Home</Link></li>
+                  <li><Link href="/about" className="block py-1 transition-colors hover:text-[#e5a93c]">About DESA</Link></li>
+                  <li><Link href="/departments" className="block py-1 transition-colors hover:text-[#e5a93c]">Departments</Link></li>
+                  <li><Link href="/leadership" className="block py-1 transition-colors hover:text-[#e5a93c]">Leadership</Link></li>
+                  <li><Link href="/roll-call" className="block py-1 transition-colors hover:text-[#e5a93c]">Roll Call</Link></li>
+                </ul>
+              </nav>
+
+              <nav aria-label="Events and news">
+                <h4 className="border-b border-slate-800 pb-2 text-xs font-bold uppercase tracking-wider text-white">
+                  Events
+                </h4>
+                <ul className="mt-2 space-y-0.5 text-xs">
+                  <li><Link href="/gala" className="block py-1 transition-colors hover:text-[#e5a93c]">Gala 2026</Link></li>
+                  <li><Link href="/news-events" className="block py-1 transition-colors hover:text-[#e5a93c]">News &amp; Events</Link></li>
+                  <li><Link href="/gallery" className="block py-1 transition-colors hover:text-[#e5a93c]">Gallery</Link></li>
+                </ul>
+              </nav>
+
+              <nav aria-label="Membership and contributions">
+                <h4 className="border-b border-slate-800 pb-2 text-xs font-bold uppercase tracking-wider text-white">
+                  Get Involved
+                </h4>
+                <ul className="mt-2 space-y-0.5 text-xs">
+                  <li><Link href="/membership" className="block py-1 transition-colors hover:text-[#e5a93c]">Membership</Link></li>
+                  <li><Link href="/innovations" className="block py-1 transition-colors hover:text-[#e5a93c]">Innovations Blog</Link></li>
+                  <li><Link href="/innovations/submit" className="block py-1 transition-colors hover:text-[#e5a93c]">Submit an Article</Link></li>
+                  <li><Link href="/contact" className="block py-1 transition-colors hover:text-[#e5a93c]">Contact Us</Link></li>
+                </ul>
+              </nav>
+            </div>
+          </div>
         </div>
 
-        {/* Bottom Bar: Copyright & Compliance Links */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500 border-t border-slate-800/80 mt-2">
-          <div>
-            © {new Date().getFullYear()} Dedan Kimathi University Engineering Students Association (DESA).
-          </div>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+        <div className="flex flex-col gap-4 pt-5 text-xs sm:pt-6 md:flex-row md:items-center md:justify-center">
+          <nav aria-label="Footer policies" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <Link href="/privacy" className="text-slate-400 hover:text-[#e5a93c] transition-colors">Privacy Policy</Link>
-            <span className="text-slate-700">•</span>
             <Link href="/terms" className="text-slate-400 hover:text-[#e5a93c] transition-colors">Terms of Use</Link>
-            <span className="text-slate-700">•</span>
             <Link href="/cookies" className="text-slate-400 hover:text-[#e5a93c] transition-colors">Cookie Policy</Link>
-            <span className="text-slate-700">•</span>
             <Link href="/refund-policy" className="text-slate-400 hover:text-[#e5a93c] transition-colors">Refund & Dues Policy</Link>
-          </div>
-          <div className="w-full text-center md:text-right">
-            Designed for the Engineering Community by{" "}
-            <a href="https://bruceboge.me" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-[#e5a93c] transition-colors">
-              BRUCE BOGE
+          </nav>
+        </div>
+
+        <div className="mt-5 border-t border-slate-800 py-4 text-center text-[11px] leading-relaxed text-slate-500 sm:text-xs">
+          <p>
+            Designed by{" "}
+            <a
+              href="https://adielmairani.me"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-slate-300 transition-colors hover:text-[#e5a93c]"
+            >
+              Adiel
+            </a>{" "}
+            and{" "}
+            <a
+              href="https://bruceboge.me"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-slate-300 transition-colors hover:text-[#e5a93c]"
+            >
+              Bruce
             </a>
-          </div>
+          </p>
+          <p className="mt-2 text-slate-500">
+            © {new Date().getFullYear()} Dedan Kimathi University Engineering Students Association (DESA).
+          </p>
         </div>
       </div>
     </footer>

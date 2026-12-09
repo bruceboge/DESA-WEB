@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   SearchIcon,
   ShieldCheckIcon,
@@ -28,7 +29,7 @@ interface LookupMember {
 }
 
 export default function MembershipHubPage() {
-  const [activeTab, setActiveTab] = useState<"lookup" | "register" | "dues" | "roll-call" | "services">("roll-call");
+  const [activeTab, setActiveTab] = useState<"lookup" | "register" | "dues" | "roll-call" | "services">("lookup");
 
   const [searchReg, setSearchReg] = useState("");
   const [isSearching, setIsSearching] = useState(false);
@@ -129,10 +130,52 @@ export default function MembershipHubPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800">
-      {/* Header */}
-      <section className="bg-[#071325] text-white py-12 border-b border-[#e5a93c]/20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+    <div className="min-h-screen bg-gradient-to-b from-emerald-50/50 via-slate-50 to-slate-50 text-slate-800">
+      {/* Christmas-themed membership header; page functionality remains unchanged */}
+      <section className="relative isolate overflow-hidden border-b border-[#e5a93c]/30 bg-gradient-to-br from-[#071325] via-[#0a352b] to-[#071325] py-8 text-white sm:py-10">
+        <style>{`
+          @keyframes membershipSnow { 0% { transform: translate3d(0,-24px,0) rotate(0); opacity:0; } 12% { opacity:.9; } 100% { transform:translate3d(28px,440px,0) rotate(240deg); opacity:0; } }
+          @keyframes membershipSleigh { 0% { transform:translateX(-25vw) translateY(0) rotate(-3deg); } 50% { transform:translateX(45vw) translateY(-12px) rotate(2deg); } 100% { transform:translateX(115vw) translateY(0) rotate(-2deg); } }
+          @keyframes membershipTwinkle { 0%,100% { opacity:.45; transform:scale(.85); } 50% { opacity:1; transform:scale(1.15); } }
+          .membership-xmas-snow { position:absolute; top:-24px; color:#fff; pointer-events:none; animation:membershipSnow 11s linear infinite; }
+          .membership-xmas-sleigh-image { position:absolute; z-index:2; top:10px; left:-300px; display:block; width:clamp(150px,22vw,260px); height:auto; object-fit:contain; pointer-events:none; filter:drop-shadow(0 5px 10px rgba(0,0,0,.35)); animation:membershipSleigh 22s linear infinite; }
+          .membership-xmas-twinkle { animation:membershipTwinkle 2.4s ease-in-out infinite; }
+          @media (max-width:640px) { .membership-xmas-sleigh-image { width:170px; top:8px; } }\n          @media (prefers-reduced-motion:reduce) { .membership-xmas-snow,.membership-xmas-sleigh-image,.membership-xmas-twinkle { animation:none !important; left:auto; right:8px; width:140px; } }
+        `}</style>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -left-8 -top-10 h-40 w-40 rounded-full bg-emerald-400/15 blur-3xl" />
+          <div className="absolute -right-8 top-8 h-44 w-44 rounded-full bg-red-500/15 blur-3xl" />
+          <div className="absolute inset-x-0 top-0 flex justify-around border-b border-white/10 bg-white/[0.04] px-2 py-1 text-lg opacity-90 sm:text-2xl">
+            <span>🎄</span><span>🔔</span><span>⭐</span><span>🎀</span><span>🎄</span><span>⭐</span><span>🔔</span>
+          </div>
+          {[
+            { left: "6%", delay: "0s", size: "13px" },
+            { left: "17%", delay: "2s", size: "17px" },
+            { left: "31%", delay: "4s", size: "12px" },
+            { left: "46%", delay: "1s", size: "16px" },
+            { left: "61%", delay: "3s", size: "14px" },
+            { left: "76%", delay: "5s", size: "18px" },
+            { left: "91%", delay: "2.5s", size: "13px" },
+          ].map((flake, index) => (
+            <span key={index} className="membership-xmas-snow" style={{ left: flake.left, animationDelay: flake.delay, fontSize: flake.size }}>❄</span>
+          ))}
+          <Image
+            src="/images/desa-santa-sleigh.png"
+            alt=""
+            aria-hidden="true"
+            width={560}
+            height={320}
+            sizes="(max-width: 640px) 170px, 260px"
+            className="membership-xmas-sleigh-image"
+          />
+          <span className="membership-xmas-twinkle absolute right-[13%] top-[30%] text-2xl text-[#f6c867]">✨</span>
+          <span className="membership-xmas-twinkle absolute left-[43%] top-[18%] text-lg text-[#f6c867]">⭐</span>
+          <span className="absolute bottom-3 left-[4%] text-3xl sm:bottom-4 sm:left-[5%] sm:text-4xl">🎁</span>
+          <span className="absolute bottom-3 right-[4%] text-3xl sm:bottom-4 sm:right-[5%] sm:text-4xl">☃️</span>
+          <span className="absolute bottom-2 right-[17%] text-3xl sm:text-4xl">🎄</span>
+          <span className="absolute bottom-2 left-[17%] text-2xl sm:text-3xl">⛄</span>
+        </div>
+        <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6">
           <nav className="flex items-center gap-2 text-xs text-slate-400 mb-4" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-white transition-colors">
               Home
@@ -141,9 +184,14 @@ export default function MembershipHubPage() {
             <span className="text-[#e5a93c] font-semibold">Membership Hub</span>
           </nav>
 
-          <span className="text-xs font-bold uppercase tracking-wider text-[#e5a93c] bg-[#e5a93c]/15 px-3 py-1 rounded-full border border-[#e5a93c]/30 inline-block mb-3">
+          <div className="mb-3 inline-flex flex-wrap items-center gap-2 rounded-full border border-[#f6c867]/40 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#f6c867] backdrop-blur-sm sm:text-xs">
+            <span aria-hidden="true">🎅</span>
             Unified Membership Services
-          </span>
+            <span aria-hidden="true">🎄</span>
+          </div>
+          <p className="mb-2 text-[11px] font-extrabold tracking-wide text-[#f6c867] sm:text-xs">
+            🎄 Merry Christmas &amp; a Happy New Year, DESA family! 🎅✨
+          </p>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
             DESA Membership Hub
           </h1>
@@ -152,7 +200,7 @@ export default function MembershipHubPage() {
           </p>
 
           {/* Tab Navigation */}
-          <div className="flex items-center gap-2 mt-6 pt-4 border-t border-slate-800 text-xs font-bold overflow-x-auto pb-1 scrollbar-none">
+          <div className="flex items-center gap-2 mt-5 pt-4 border-t border-white/15 text-xs font-bold overflow-x-auto pb-1 scrollbar-none">
             <button
               onClick={() => setActiveTab("lookup")}
               className={`px-4 py-2 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${activeTab === "lookup"
