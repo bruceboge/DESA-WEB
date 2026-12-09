@@ -28,7 +28,7 @@ export default function LatestDispatches({ posts }: LatestDispatchesProps) {
               Latest Dispatches & Events Calendar
             </h2>
             <p className="text-sm text-slate-700 mt-3">
-              Upcoming technical sessions, campus workshops, and concluded excursion recaps.
+              Upcoming sessions, workshops, and recaps.
             </p>
           </div>
 
@@ -48,13 +48,13 @@ export default function LatestDispatches({ posts }: LatestDispatchesProps) {
               className="flex flex-col justify-between overflow-hidden border-2 border-[#071325] bg-white transition-colors hover:border-[#b87a14] group"
             >
               <div>
-                <div className="relative h-48 w-full bg-[#071325] overflow-hidden border-b-2 border-[#071325]">
+                <div className="relative h-64 w-full bg-[#071325] overflow-hidden border-b-2 border-[#071325]">
                   <Image
                     src={post.coverImage || "/images/dekut-campus.jpg"}
                     alt={post.title}
                     fill
                     sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1280px) calc((100vw - 4rem) / 3), 400px"
-                    className="object-cover"
+                    className="object-contain"
                   />
                   <div className="absolute top-3 left-3">
                     <span className="text-[10px] font-extrabold uppercase tracking-wider bg-[#e5a93c] text-[#071325] px-2.5 py-1 border border-[#071325]">
@@ -82,9 +82,6 @@ export default function LatestDispatches({ posts }: LatestDispatchesProps) {
                   <h3 className="text-xl sm:text-2xl font-black uppercase text-[#071325] group-hover:text-[#b87a14] transition-colors leading-[1.05] tracking-tight">
                     <Link href={`/news-events/${post.slug}`}>{post.title}</Link>
                   </h3>
-                  <p className="text-sm text-slate-700 mt-3 line-clamp-3 leading-relaxed">
-                    {post.excerpt}
-                  </p>
                 </div>
               </div>
 
