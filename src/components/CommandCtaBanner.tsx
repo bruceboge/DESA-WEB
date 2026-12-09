@@ -4,9 +4,9 @@ import { ArrowRightIcon, ShieldCheckIcon, ChevronRightIcon } from "@/components/
 
 export default function CommandCtaBanner() {
   return (
-    <aside className="lg:sticky lg:top-24 bg-[#071325] text-white border-2 border-[#071325] p-5 sm:p-6 shadow-[8px_8px_0_0_#e5a93c]">
+    <aside className="lg:sticky lg:top-24 bg-[#071325] text-white border-2 border-[#071325] p-5 sm:p-6 shadow-[0_10px_30px_rgba(7,19,37,0.16)]">
       <div className="space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e5a93c] text-[#071325] text-[10px] font-extrabold uppercase tracking-wider">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#e5a93c]/30 bg-[#e5a93c]/15 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#e5a93c]">
           <ShieldCheckIcon className="w-4 h-4" />
           <span>DESA Membership</span>
         </div>
@@ -22,7 +22,7 @@ export default function CommandCtaBanner() {
         <div className="pt-1 flex flex-col items-stretch gap-2.5">
           <Link
             href="/membership#register"
-            className="min-h-11 justify-center bg-[#e5a93c] hover:bg-white text-[#071325] text-xs font-extrabold px-4 py-3 border-2 border-[#e5a93c] transition-colors flex items-center gap-2"
+            className="min-h-11 justify-center border-2 border-[#e5a93c]/30 bg-[#e5a93c]/15 px-4 py-3 text-xs font-extrabold text-white transition-colors hover:bg-[#e5a93c]/25 flex items-center gap-2"
           >
             <span>Register as a Member</span>
             <ArrowRightIcon className="w-4 h-4" />
