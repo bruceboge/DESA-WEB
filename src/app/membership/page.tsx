@@ -132,7 +132,7 @@ export default function MembershipHubPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-emerald-50/50 via-slate-50 to-slate-50 text-slate-800">
       {/* Christmas-themed membership header; page functionality remains unchanged */}
-      <section className="relative isolate overflow-hidden border-b border-[#e5a93c]/30 bg-gradient-to-br from-[#071325] via-[#0a352b] to-[#071325] py-8 text-white sm:py-10">
+      <section className="campus-hero-background relative isolate overflow-hidden border-b border-[#e5a93c]/30 bg-gradient-to-br from-[#071325] via-[#0a352b] to-[#071325] py-8 text-white sm:py-10">
         <style>{`
           @keyframes membershipSnow { 0% { transform: translate3d(0,-24px,0) rotate(0); opacity:0; } 12% { opacity:.9; } 100% { transform:translate3d(28px,440px,0) rotate(240deg); opacity:0; } }
           @keyframes membershipSleigh { 0% { transform:translateX(-25vw) translateY(0) rotate(-3deg); } 50% { transform:translateX(45vw) translateY(-12px) rotate(2deg); } 100% { transform:translateX(115vw) translateY(0) rotate(-2deg); } }

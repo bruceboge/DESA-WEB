@@ -11,6 +11,7 @@ import {
   Share2Icon,
   ArrowRightIcon,
 } from "@/components/Icons";
+import SeasonalDecorations from "@/components/SeasonalDecorations";
 import { getMarkdownPosts, getPostBySlug } from "@/lib/posts";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
 
@@ -84,7 +85,8 @@ export default async function PostDetailPage({ params }: PostPageProps) {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
       {/* Header */}
-      <section className="bg-[#071325] text-white py-14 sm:py-16 border-b border-[#e5a93c]/20 relative overflow-hidden">
+      <section className="campus-hero-background bg-[#071325] text-white py-14 sm:py-16 border-b border-[#e5a93c]/20 relative overflow-hidden">
+        <SeasonalDecorations />
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <nav className="flex items-center gap-2 text-xs text-slate-400 mb-4" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-white transition-colors">

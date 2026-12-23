@@ -687,8 +687,8 @@ export default function AdminPage() {
   // ─────────────────────────────────────────────────────────────────────
   if (!isAuthenticated) {
     return (
-      <div className="admin-shell min-h-screen bg-slate-900 text-slate-100 flex items-center justify-center p-4">
-        <div className="bg-[#071325] border border-slate-700/60 rounded-3xl p-8 max-w-md w-full shadow-2xl space-y-6">
+      <div className="admin-shell campus-hero-background min-h-screen bg-slate-900 text-slate-100 flex items-center justify-center p-4">
+        <div className="bg-[#071325]/90 backdrop-blur-sm border border-slate-700/60 rounded-3xl p-8 max-w-md w-full shadow-2xl space-y-6">
           <div className="text-center space-y-2">
             <div className="w-14 h-14 rounded-2xl bg-[#e5a93c]/15 text-[#e5a93c] flex items-center justify-center mx-auto border border-[#e5a93c]/30 shadow-inner">
               <LockIcon className="w-7 h-7" />
