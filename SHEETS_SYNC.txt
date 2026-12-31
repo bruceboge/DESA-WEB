@@ -75,7 +75,7 @@ Edge Function. The service-role key must never be exposed to a browser.
 DEPLOYMENT AND SCHEDULING
 -------------------------
 1. In the Google Sheet, open Extensions > Apps Script and install the code
-   from google-apps-script-desa-portal.js.
+   from apps-script.js.
 2. Set SHARED_SECRET in Apps Script Project Settings > Script Properties.
 3. Deploy as a Web app using the settings above. When code changes, deploy a
    new version and update APPS_SCRIPT_URL if the deployment URL changes.

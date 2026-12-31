@@ -244,18 +244,3 @@ body {
   }
 }
 
-.seasonal-star {
-  animation: seasonal-twinkle 2.2s ease-in-out infinite;
-  filter: drop-shadow(0 0 8px rgba(246, 200, 103, 0.8));
-}
-
-@keyframes seasonal-twinkle {
-  0%, 100% { opacity: 0.55; transform: scale(0.85) rotate(-8deg); }
-  50% { opacity: 1; transform: scale(1.15) rotate(8deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .seasonal-star {
-    animation: none !important;
-  }
-}

@@ -5,6 +5,7 @@ import ThreePillars from "@/components/ThreePillars";
 import LatestDispatches from "@/components/LatestDispatches";
 import { ArrowRightIcon, CalendarIcon } from "@/components/Icons";
 import { getAllPosts } from "@/lib/posts";
+import { getNairobiDate } from "@/lib/antiSpam";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -43,7 +44,7 @@ export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const posts = await getAllPosts();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getNairobiDate();
   const nextEvent = posts
     .filter(
       (post) =>

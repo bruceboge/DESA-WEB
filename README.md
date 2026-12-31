@@ -65,7 +65,7 @@ DESA WEB/
 ├── content/                    # Static content, articles & initial datasets
 │   ├── data/                   # JSON seed records (innovations, events, gallery)
 │   └── posts/                  # Markdown files for historical posts & updates
-├── google-apps-script-desa-portal.js  # Google Sheets mirror sink; Supabase remains the source of truth
+├── apps-script.js                 # Google Sheets mirror sink; Supabase remains the source of truth
 ├── supabase/functions/         # Edge Functions, including asynchronous Sheets delivery
 ├── supabase/migrations/        # Database, RLS, storage bucket and sync outbox setup
 ├── scripts/                    # Initial content seeding script
@@ -181,13 +181,13 @@ The one-time importer accepts the legacy `Members` and `GalaRegistrations` CSV h
 
    The command uses `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` from `.env.local`. Keep that file and the manifest private. If a registration already exists in Supabase, the importer stops without writing; review that conflict rather than merging automatically.
 5. In the existing `Members` and `GalaRegistrations` tabs, add each imported record ID from the manifest to the matching row under `SupabaseRecordID`. Match by source row only if the Sheet row ordering still matches the exported CSV; otherwise match and verify records carefully. Do not assign an ID to the duplicate member row that the importer skipped.
-6. Deploy a new Apps Script version from [`google-apps-script-desa-portal.js`](./google-apps-script-desa-portal.js). It writes Gala mirrors to `GalaRegistrations` and adds missing mirror headers to existing tabs without replacing their current data. Resume the cron job only after the IDs are linked, then verify a sample in Supabase, the admin page, the member lookup, and both Sheet tabs.
+6. Deploy a new Apps Script version from [`apps-script.js`](./apps-script.js). It writes Gala mirrors to `GalaRegistrations` and adds missing mirror headers to existing tabs without replacing their current data. Resume the cron job only after the IDs are linked, then verify a sample in Supabase, the admin page, the member lookup, and both Sheet tabs.
 
 ## ☁️ Google Apps Script Sheets Mirror Setup
 
 Supabase is the only application database. Database triggers add changes to a private, durable outbox; the Supabase `sync-sheets` Edge Function claims those events and calls Apps Script. Apps Script is only a mirror sink: it does not serve application lookups or accept form submissions. If Sheets is unavailable, records remain saved in Supabase and the outbox retries with backoff.
 
-1. Open the master Google Sheet, choose **Extensions > Apps Script**, and replace the script with [`google-apps-script-desa-portal.js`](./google-apps-script-desa-portal.js). Meeting records sync to a `Meetings` tab; the `RollCall` tab now includes each attendance record's meeting ID. The script creates these tabs and headers when needed.
+1. Open the master Google Sheet, choose **Extensions > Apps Script**, and replace the script with [`apps-script.js`](./apps-script.js). Meeting records sync to a `Meetings` tab; the `RollCall` tab now includes each attendance record's meeting ID. The script creates these tabs and headers when needed.
 2. Generate a high-entropy secret. Set it as `SHARED_SECRET` in Apps Script **Project Settings > Script Properties**.
 3. Deploy Apps Script as a **Web app** (execute as you; access: anyone). Copy its `/exec` URL.
 4. Configure the Supabase Edge Function secrets (do not add these to Vercel or `.env.local`):

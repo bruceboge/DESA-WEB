@@ -2,7 +2,6 @@ import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
 import { ChevronRightIcon, ArrowRightIcon } from "@/components/Icons";
-import SeasonalDecorations from "@/components/SeasonalDecorations";
 import InnovationsFeed from "@/components/InnovationsFeed";
 import { getPublishedArticles } from "@/lib/dataStore";
 
@@ -30,7 +29,6 @@ export default async function InnovationsPage() {
     <div className="min-h-screen bg-slate-50 text-slate-800">
       {/* Header */}
       <section className="campus-hero-background relative isolate overflow-hidden bg-[#071325] text-white py-14 border-b border-[#e5a93c]/20">
-        <SeasonalDecorations />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 text-xs text-slate-400 mb-6">
             <Link href="/" className="hover:text-[#e5a93c] transition-colors">

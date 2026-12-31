@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import SeasonalDecorations from "@/components/SeasonalDecorations";
 import {
   ChevronRightIcon,
 } from "@/components/Icons";
@@ -46,7 +45,6 @@ export default function AboutPage() {
     <div className="min-h-screen bg-slate-50 text-slate-800">
       {/* Header */}
       <section className="campus-hero-background relative isolate overflow-hidden bg-[#071325] text-white py-14 border-b border-[#e5a93c]/20">
-        <SeasonalDecorations />
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
           <nav className="flex items-center gap-2 text-xs text-slate-400 mb-4" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-white transition-colors">

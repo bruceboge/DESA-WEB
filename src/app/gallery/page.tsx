@@ -8,7 +8,6 @@ import {
   ChevronLeftIcon,
   CloseIcon,
 } from "@/components/Icons";
-import SeasonalDecorations from "@/components/SeasonalDecorations";
 import type { GalleryPhoto } from "@/lib/dataStore";
 
 const categories = [
@@ -83,7 +82,6 @@ export default function GalleryPage() {
     <div className="min-h-screen bg-slate-50 text-slate-800">
       {/* Hero Banner */}
       <section className="campus-hero-background bg-[#071325] text-white py-14 sm:py-16 border-b border-[#e5a93c]/20 relative overflow-hidden">
-        <SeasonalDecorations />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-xs text-slate-400 mb-6">

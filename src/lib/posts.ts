@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import "server-only";
 import { getDynamicNewsEvents } from "@/lib/dataStore";
+import { getNairobiDate } from "@/lib/antiSpam";
 
 export interface Post {
   slug: string;
@@ -80,7 +81,7 @@ export function getMarkdownPosts(): Post[] {
       const fileContents = fs.readFileSync(fullPath, "utf8");
       const { data, content } = parseFrontmatter(fileContents);
 
-      const today = new Date().toISOString().split("T")[0];
+      const today = getNairobiDate();
       const eventDate = data.eventDate as string | undefined;
       const isPast =
         data.type === "event" && eventDate ? eventDate < today : false;
@@ -104,7 +105,7 @@ export function getMarkdownPosts(): Post[] {
 }
 
 export async function getAllPosts(): Promise<Post[]> {
-  const today = new Date().toISOString().split("T")[0];
+  const today = getNairobiDate();
   let newsEvents: Awaited<ReturnType<typeof getDynamicNewsEvents>>;
   try {
     newsEvents = await getDynamicNewsEvents();
