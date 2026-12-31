@@ -4,21 +4,11 @@ import Link from "next/link";
 import campusImage from "../../public/images/dekut-campus.webp";
 import { ArrowRightIcon } from "./Icons";
 
-const snowflakes = [
-  { left: "7%", delay: "0s", duration: "9s", size: "1rem" },
-  { left: "19%", delay: "2s", duration: "11s", size: "0.8rem" },
-  { left: "34%", delay: "4s", duration: "10s", size: "1.1rem" },
-  { left: "51%", delay: "1s", duration: "12s", size: "0.75rem" },
-  { left: "68%", delay: "3s", duration: "9.5s", size: "1rem" },
-  { left: "83%", delay: "5s", duration: "11.5s", size: "0.85rem" },
-  { left: "94%", delay: "2.5s", duration: "10.5s", size: "1.1rem" },
-];
-
 export default function Hero() {
   return (
     <section
       id="hero"
-      className="christmas-home-hero relative flex flex-col justify-between overflow-hidden bg-[#071325] text-white min-h-[480px] sm:min-h-[540px] lg:min-h-[620px]"
+      className="relative flex flex-col justify-between overflow-hidden bg-[#071325] text-white min-h-[480px] sm:min-h-[540px] lg:min-h-[620px]"
     >
       <div className="absolute inset-0 z-0 bg-[#071325]">
         <Image
@@ -31,70 +21,18 @@ export default function Hero() {
           className="scale-105 object-cover object-center opacity-70"
         />
         <div className="absolute inset-0 bg-[#071325]/75" />
-        <div className="christmas-home-glow absolute inset-0" />
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="christmas-home-decorations pointer-events-none absolute inset-0 z-[1] overflow-hidden"
-      >
-        <div className="christmas-home-garland absolute left-0 right-0 top-0 flex justify-around text-xl sm:text-2xl">
-          <span>🎄</span>
-          <span>⭐</span>
-          <span>🎀</span>
-          <span>⭐</span>
-          <span>🎄</span>
-          <span>⭐</span>
-          <span>🎀</span>
-        </div>
-
-        <Image
-          src="/images/desa-santa-sleigh.png"
-          alt=""
-          width={560}
-          height={320}
-          sizes="(max-width: 640px) 170px, 290px"
-          className="desa-santa-sleigh"
-        />
-
-        {snowflakes.map((flake, index) => (
-          <span
-            key={index}
-            className="christmas-home-snowflake absolute top-[-2rem] text-white"
-            style={{
-              left: flake.left,
-              animationDelay: flake.delay,
-              animationDuration: flake.duration,
-              fontSize: flake.size,
-            }}
-          >
-            ❄
-          </span>
-        ))}
-
-        <span className="christmas-home-sticker christmas-home-sticker-left absolute bottom-5 left-3 text-3xl sm:bottom-8 sm:left-8 sm:text-5xl">
-          🎁
-        </span>
-        <span className="christmas-home-sticker christmas-home-sticker-right absolute bottom-5 right-3 text-3xl sm:bottom-8 sm:right-8 sm:text-5xl">
-          ☃️
-        </span>
-        <span className="christmas-home-star absolute right-[12%] top-[22%] text-2xl text-[#f6c867]">
-          ✨
-        </span>
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-7 sm:px-6 sm:py-9 lg:px-8 lg:py-10">
         <div className="grid grid-cols-1 items-center gap-5 sm:gap-6 lg:grid-cols-12 lg:gap-12">
           <div className="space-y-3 sm:col-span-10 sm:col-start-2 sm:space-y-4">
             <div className="inline-flex items-center gap-2 border-2 border-[#f6c867] bg-[#0a5c36] px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-white shadow-[3px_3px_0_0_#e5a93c]">
-              <span aria-hidden="true">🎅</span>
               Official Students Body
-              <span aria-hidden="true">🎄</span>
             </div>
 
             <div className="max-w-max border-l-4 border-[#e5a93c] bg-[#071325]/55 px-3 py-2 backdrop-blur-sm sm:px-4">
               <p className="text-xs font-black uppercase tracking-[0.18em] text-[#f6c867] sm:text-sm">
-                🎄 Merry Christmas &amp; a Happy New Year, DESA family! 🎁
+                Happy New Year 2027, DESA family! ✨
               </p>
             </div>
 
@@ -124,7 +62,6 @@ export default function Hero() {
                 className="flex min-h-12 items-center justify-center gap-2 border-2 border-[#f6c867] bg-[#0a5c36] px-3 py-3 text-center text-xs font-extrabold uppercase tracking-wide text-white shadow-[4px_4px_0_0_#e5a93c] transition-colors hover:bg-[#0d7343] sm:px-6 sm:text-sm"
               >
                 Join DESA
-                <span aria-hidden="true">🎁</span>
               </Link>
 
               <Link
